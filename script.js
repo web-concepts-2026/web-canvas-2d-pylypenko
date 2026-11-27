@@ -1,10 +1,20 @@
+const TOOLS={
+    DRAW:'draw',
+    ERASE:'erase',
+    STAMP:'stamp'
+};
 const canvas=document.getElementById('canvas');
 const ctx=canvas.getContext('2d', {willReadFrequently:true});
 const colorInput=document.getElementById('color');
 const sizeInput=document.getElementById('size');
 const sizeValue=document.getElementById('size-value');
+const buttons={
+    [TOOLS.DRAW]:document.getElementById('btn-draw'),
+    [TOOLS.ERASE]:document.getElementById('btn-erase'),
+};
 
 const settings={
+    tool:TOOLS.DRAW,
     color: colorInput.value,
     size:Number(sizeInput.value)
 };
@@ -20,7 +30,14 @@ function applyBrush(){
     ctx.lineWidth=settings.size;
     ctx.lineCap='round';
     ctx.lineJoin='round';
-    ctx.strokeStyle=settings.color;
+    if (settings.tool==TOOLS.ERASE){
+        ctx.globalCompositeOperation='destination-out';
+        ctx.strokeStyle='rgba(0, 0, 0, 1)';
+    }
+    else{
+        ctx.globalCompositeOperation='source-over';
+        ctx.strokeStyle=settings.color;
+    }
 }
 function drawSegment(fromX,fromY,toX,toY){
     applyBrush();
@@ -80,6 +97,12 @@ const machine=initStateMachine(
         prevPoint.y=y;
     }
 );
+function setTool(tool){
+    settings.tool=tool;
+    Object.entries(buttons).forEach(([name,button])=>{
+        button.classList.toggle('active',name==tool);
+    });
+}
 canvas.addEventListener('pointerdown',(event)=>{
     canvas.setPointerCapture(event.pointerId);
     const {x,y}=getCanvasPoint(event);
@@ -104,3 +127,6 @@ sizeInput.addEventListener('input',()=>{
     settings.size=Number(sizeInput.value);
     sizeValue.textContent=sizeInput.value;
 });
+buttons[TOOLS.DRAW].addEventListener('click',()=>setTool(TOOLS.DRAW));
+buttons[TOOLS.ERASE].addEventListener('click',()=>setTool(TOOLS.ERASE));
+setTool(TOOLS.DRAW);
