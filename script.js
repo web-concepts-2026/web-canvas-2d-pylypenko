@@ -1,8 +1,12 @@
 const canvas=document.getElementById('canvas');
 const ctx=canvas.getContext('2d', {willReadFrequently:true});
+const colorInput=document.getElementById('color');
+const sizeInput=document.getElementById('size');
+const sizeValue=document.getElementById('size-value');
+
 const settings={
-    color: '#e63946',
-    size:8
+    color: colorInput.value,
+    size:Number(sizeInput.value)
 };
 const prevPoint={x:null, y:null};
 function getCanvasPoint(event){
@@ -93,3 +97,10 @@ canvas.addEventListener('pointercancel',()=>{
     machine.next('up',0,0);
 });
 
+colorInput.addEventListener('input',()=>{
+    settings.color=colorInput.value;
+});
+sizeInput.addEventListener('input',()=>{
+    settings.size=Number(sizeInput.value);
+    sizeValue.textContent=sizeInput.value;
+});
