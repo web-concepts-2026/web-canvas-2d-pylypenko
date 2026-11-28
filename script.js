@@ -197,6 +197,34 @@ stampSelect.addEventListener('change',()=>{
 });
 undoButton.addEventListener('click',undo);
 cleanButton.addEventListener('click',cleanCanvas);
+document.addEventListener('keydown',(event)=>{
+    if(event.target instanceof HTMLSelectElement){
+        return;
+    }
+    if((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase()==="z"){
+        event.preventDefault();
+        undo();
+        return;
+    }
+    if(event.ctrlKey || event.metaKey || event.altKey){
+return;
+    }
+    switch(event.key.toLowerCase()){
+        case 'd':
+            setTool(TOOLS.DRAW);
+            break;
+        case 'e':
+            setTool(TOOLS.ERASE);
+            break;
+        case 's':
+            setTool(TOOLS.STAMP);
+            break;
+        case 'c':
+            cleanCanvas();
+            break;
+    }
+});
+
 fillStampSelect();
 setTool(TOOLS.DRAW);
 updateUndoButton();
