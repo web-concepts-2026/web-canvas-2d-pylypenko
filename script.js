@@ -1,3 +1,4 @@
+const MAX_HISTORY=50;
 const TOOLS={
     DRAW:'draw',
     ERASE:'erase',
@@ -12,12 +13,16 @@ const buttons={
     [TOOLS.DRAW]:document.getElementById('btn-draw'),
     [TOOLS.ERASE]:document.getElementById('btn-erase'),
 };
+const undoButton=document.getElementById('btn-undo');
+const cleanButton=document.getElementById('btn-clean');
+
 
 const settings={
     tool:TOOLS.DRAW,
     color: colorInput.value,
     size:Number(sizeInput.value)
 };
+const  history=[];
 const prevPoint={x:null, y:null};
 function getCanvasPoint(event){
     const rect=canvas.getBoundingClientRect();
@@ -25,6 +30,24 @@ function getCanvasPoint(event){
         x:(event.clientX-rect.left)*(canvas.width/rect.width),
         y:(event.clientY-rect.top)*(canvas.height/rect.height)
     };
+}
+function saveState(){
+    history.push(ctx.getImageData(0,0,canvas.width,canvas.height));
+    if (history.length>MAX_HISTORY){
+        history.shift();
+    }
+    updateUndoButton();
+}
+function undo(){
+    const previous =history.pop();
+    if(previous){
+        ctx.putImageData(previous, 0,0);
+    }
+    updateUndoButton();
+}
+function cleanCanvas(){
+    saveState();
+    ctx.clearRect(0,0, canvas.width,canvas.height);
 }
 function applyBrush(){
     ctx.lineWidth=settings.size;
@@ -84,6 +107,7 @@ function initStateMachine(onStart,onDraw){
 }
 const machine=initStateMachine(
     (x,y)=>{
+        saveState();
         drawDot(x,y);
         prevPoint.x=x;
         prevPoint.y=y;
@@ -102,6 +126,9 @@ function setTool(tool){
     Object.entries(buttons).forEach(([name,button])=>{
         button.classList.toggle('active',name==tool);
     });
+}
+function updateUndoButton(){
+    undoButton.disabled=history.length===0;
 }
 canvas.addEventListener('pointerdown',(event)=>{
     canvas.setPointerCapture(event.pointerId);
@@ -129,4 +156,9 @@ sizeInput.addEventListener('input',()=>{
 });
 buttons[TOOLS.DRAW].addEventListener('click',()=>setTool(TOOLS.DRAW));
 buttons[TOOLS.ERASE].addEventListener('click',()=>setTool(TOOLS.ERASE));
+
+undoButton.addEventListener('click',undo);
+cleanButton.addEventListener('click',cleanCanvas);
+
 setTool(TOOLS.DRAW);
+updateUndoButton();

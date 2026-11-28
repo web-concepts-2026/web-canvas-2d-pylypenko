@@ -36,14 +36,14 @@ button{
     cursor: pointer;
 }
 button:hover:not(:disabled){
-    background: #dee2e6;;
+    background: #dee2e6;
 }
 button:disabled{
     opacity: 0.4;
     cursor: not-allowed;
 }
 button.active{
-    background: #343a40;
+background: #343a40;
 border-color: #343a40;
 color: #f8f9fa;
 }
@@ -51,7 +51,7 @@ input[type="color"]{
     width: 44px;
     height: 36px;
     padding: 0;
-    border:1px solid #abd5bd;
+    border:1px solid #adb5bd;
     background: none;
     cursor:pointer;
 }
@@ -67,7 +67,7 @@ select{
     height: 36px;
     padding: 0 8px;
     font-size: 14px;
-    border: 1px solid #abd5bd;
+    border: 1px solid #adb5bd;
     border-radius: 6px;
 }
 #stamp-group[hidden]{
@@ -83,7 +83,7 @@ select{
 canvas{
     max-width: 100%;
     height: auto;
-    background: 1px solid #abd5bd;
+    background: #fff;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     cursor: crosshair;
     touch-action: none;

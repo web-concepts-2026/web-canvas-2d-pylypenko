@@ -9,10 +9,14 @@
     </head>
     <body>
         <header class ="toolbar">
-            <div class="group" role="group" arial-lablel="Tools">
+            <div class="group" role="group" arial-label="Tools">
                 <button type="button" id="btn-draw" class="tool active" title="Draw (D)">D</button>
-                <button type="button" id="btn-erase" class="tool title" title="Erase (E)">E</button>
+                <button type="button" id="btn-erase" class="tool" title="Erase (E)">E</button>
                 <button type="button" id="btn-stamp" class="tool" title="Stamp (S)">S</button>
+            </div>
+            <div class="group" role="group" arial-label="Actions">
+                <button type="button" id="btn-undo" title="Undo">↺</button>
+                <button type="button" id="btn-clean" title="Clean">C</button>
             </div>
             <div class="group">
                 <label for="color">Color</label>
@@ -23,9 +27,9 @@
                 <input type="range" id="size" min="1" max="80" value="8">
                 <output id="size-value" for="size">8</output>
             </div>
-             <div class="group" id="stamp-group">
-                <label for="stamp-select">Stamp/label>
-                <select is=""stamp-select></select>
+             <div class="group" id="stamp-group" hidden>
+                <label for="stamp-select">Stamp</label>
+                <select id="stamp-select"></select>
             </div>
         </header>
         <main class="board">
