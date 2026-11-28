@@ -11,7 +11,7 @@ const STAMPS={
     Triangle:'M12 3l10 18H2z',
     Square:'M4 4h16v16H4z',
     Cloud:'M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17.5 18z'
-}
+};
 const canvas=document.getElementById('canvas');
 const ctx=canvas.getContext('2d', {willReadFrequently:true});
 const colorInput=document.getElementById('color');
@@ -151,8 +151,9 @@ function setTool(tool){
     settings.tool=tool;
     Object.entries(buttons).forEach(([name,button])=>{
         button.classList.toggle('active',name==tool);
-    stampGroup.hidden=tool!==TOOLS.STAMP;
     });
+    stampGroup.hidden=tool!==TOOLS.STAMP;
+    
 }
 function updateUndoButton(){
     undoButton.disabled=history.length===0;
@@ -207,7 +208,7 @@ document.addEventListener('keydown',(event)=>{
         return;
     }
     if(event.ctrlKey || event.metaKey || event.altKey){
-return;
+        return;
     }
     switch(event.key.toLowerCase()){
         case 'd':
